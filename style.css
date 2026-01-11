@@ -1,0 +1,50 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #111;
+    color: white;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+#counter {
+    font-size: 80px;
+    font-weight: bold;
+    transition: transform 0.3s, color 0.3s;
+}
+
+/* 300 と 0 のときのエフェクト */
+.flash {
+    transform: scale(1.4);
+    color: #ffcc00;
+}
+
+/* 画面中央にでる追加エフェクト */
+.effect {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 70px;
+    font-weight: bold;
+    animation: pop 1s ease-out;
+    pointer-events: none;
+}
+
+.effect-max {
+    color: gold;
+    text-shadow: 0 0 20px orange;
+}
+
+.effect-zero {
+    color: cyan;
+    text-shadow: 0 0 15px skyblue;
+}
+
+@keyframes pop {
+    0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
